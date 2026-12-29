@@ -1,4 +1,4 @@
-import { seed, decide, retrieve } from "./policy.mjs"
+import { ground, seed, decide, retrieve } from "./policy.mjs"
 const valid = { problem: "AC leaking", landmark: "Park", slot: "11", flag: "ok" }
 const cases = [
   ["7", "", "invalid"],
@@ -51,3 +51,26 @@ const example = z.object({
 })
 for (const line of samples) example.parse(JSON.parse(line))
 console.log("PASS 10 JSONL examples")
+
+for (const [input, expected] of [
+  ["AC leaking near Ram Nagar at 2 pm", "14"],
+  ["एसी लीक, पार्क, शाम ४ बजे", "16"],
+  ["Fan noisy, Gate 11, 09:00", "09"],
+  ["Fan noisy, Mall, 11:30", null],
+  ["Fan noisy, Mall, after 11 am", null],
+  ["Fan noisy, Mall, 2 or 4 pm", null],
+  ["Fan noisy, Mall, 9 am or 10 am", null],
+]) {
+  const detail = { ...valid }
+  ground(detail, input)
+  assert.equal(detail.slot, expected, input)
+}
+const cancellation = { id: 1, key: "2" }
+const board = seed()
+board.blocked.push(11)
+assert.equal(decide(board, cancellation).board.visits.at(-1).id, 12)
+board.wait = []
+assert.equal(decide(board, cancellation).board.visits.length, 10)
+assert.equal(decide(seed(), { id: 1, key: "1", text: "Don’t call me" }).status, "optout")
+assert.equal(retrieve("Inspection fee and repair cost?"), null)
+console.log("PASS time parsing, waitlist eligibility, opt-out and mixed questions")

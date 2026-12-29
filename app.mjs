@@ -5,7 +5,7 @@ import { ChatPromptTemplate } from "@langchain/core/prompts"
 import { z } from "zod"
 import { createInterface } from "node:readline/promises"
 import { randomUUID } from "node:crypto"
-import { route, menu, ask, retrieve } from "./policy.mjs"
+import { ground, route, menu, ask, retrieve } from "./policy.mjs"
 import * as db from "./db.mjs"
 
 import { StructuredOutputParser } from "@langchain/core/output_parsers"
@@ -69,39 +69,11 @@ async function call({ input }) {
   await db.record(i)
   return { input: i }
 }
-// The small local model sometimes translates landmarks or copies the example.
-// Prefer explicit spans and clock times; abstain if the slot is ambiguous.
-function ground(detail, text) {
-  const match = text.match(/^(.+?)(?:,| near | पास )\s*(.+?)(?:,| at )\s*(.*)$/i)
-  if (match) {
-    detail.problem = match[1].trim()
-    detail.landmark = match[2].trim()
-  }
-  const times = [
-    ...(match?.[3] ?? text).matchAll(
-      /(?<![\d:])(0?9|11|14|16|2|4)(?::00)?(?![\d:])\s*(am|pm|बजे)?/gi,
-    ),
-  ]
-  const [, hour, period] = times[0] || []
-  const h = Number(hour)
-  const pm = /pm|शाम|दोपहर/i.test(period + " " + text)
-  const am = /am|सुबह/i.test(period + " " + text)
-  detail.slot =
-    times.length !== 1 ||
-    (am && pm) ||
-    (pm && [9, 11].includes(h)) ||
-    (am && ![9, 11].includes(h)) ||
-    (h < 9 && !pm)
-      ? null
-      : String(h < 9 ? h + 12 : h).padStart(2, "0")
-  if (![detail.problem, detail.landmark].every((x) => x && text.includes(x)))
-    detail.flag = "unclear"
-}
 async function details({ input }) {
   try {
-    const llm = await chat()
     const hit = input.question && retrieve(input.question)
     if (input.question && !hit) return { answer: "I don't know. I'll refer this to staff." }
+    const llm = await chat()
     let answer = null
     if (hit) {
       const p = ChatPromptTemplate.fromMessages([

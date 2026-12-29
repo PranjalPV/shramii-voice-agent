@@ -24,6 +24,13 @@ Choose one model before running the graph.
 - **Local CPU** — create the .local directory and download [Qwen2.5 0.5B Instruct Q4_K_M](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf) as .local/qwen.gguf. Alternatively set MODEL_PATH to the downloaded file. The model weights are excluded from Git.
 - **Hosted** — set OPENAI_API_KEY in .env to select ChatOpenAI. OPENAI_MODEL defaults to gpt-4o-mini. This sends mock text to the provider and may incur charges.
 
+For the local option, run these commands from the project root in Bash or PowerShell 7. On Windows, use curl.exe if curl is a PowerShell alias.
+
+```sh
+mkdir .local
+curl -fL --retry 3 -o .local/qwen.gguf https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf
+```
+
 Set LANGSMITH_API_KEY in .env to enable hosted tracing. Change LANGSMITH_ENDPOINT to your workspace region if necessary. Leave the key blank for local use. Keep all secrets outside Git.
 
 ```sh
@@ -50,7 +57,7 @@ For native databases skip Compose and set DATABASE_URL and MONGO_URL to dedicate
 | 7 | Total repair cost | unknown | Admit uncertainty and hand off |
 | 8 | Do not call again | optout | Block calls and request non-call resolution |
 
-The case number is the scenario order, separate from the customer ID. Each required case is a safe handoff. Customer 9 confirms 14 and receives the inspection quote. Customer 7 moves to 16, freeing 14 for customer 11. The dispatch view contains these three visits. Remaining holds consume capacity without authorizing travel. Standby IDs encode FIFO and all four are pre-consented for any opening. Policy tests separately cover cancellation.
+The case number is the scenario order, separate from the customer ID. Each required case is a safe handoff. Customer 9 confirms 14 and receives the inspection quote. Customer 7 moves to 16, freeing 14 for customer 11. The dispatch view contains these three visits. Remaining holds consume capacity without authorizing travel. Standby IDs encode FIFO and all four are pre-consented for any opening. Policy tests also cover cancellation, blocked and empty standby lists, Hindi numerals, conflicting times and unsupported questions. A response like “after 11” needs clarification. “AC leaking near Ram Nagar at 2 pm” resolves to 14.
 
 ## Why these components
 
