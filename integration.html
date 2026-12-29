@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>Repair Desk | Platform integration</title>
+<style>@page{size:A4;margin:18mm}body{max-width:680px;margin:5% auto;color:#133648;font:16px/1.45 system-ui}header{color:#05745b;font-weight:bold;letter-spacing:2px}h2{font-size:19px;border-top:1px solid #9db5be;padding-top:12px}section{padding:16px;background:#e4f3ec}code{color:#006552}</style>
+<header>REPAIR DESK / PROPOSED INTEGRATION</header><h1>From booking to dispatch</h1>
+<section>Booking API → consent check → outbound call → signed webhook → LangGraph → schedule or staff queue → booking API</section>
+<h2>01 &nbsp; Load the next service day</h2>
+GET /visits?date=YYYY-MM-DD returns booking IDs, local slots, technician availability and standby preferences. Check consent and suppression before POST /calls. Use a unique booking and date key to prevent repeat calls.
+<h2>02 &nbsp; Receive responses</h2>
+POST /hooks/calls carries event ID, booking ID, keypad response or transcript. Verify provider signature and timestamp, persist once by event ID and acknowledge. Reject stale updates using booking revision. Route hazards immediately to staff. Suppress future calls on opt-out.
+<h2>03 &nbsp; Commit the outcome</h2>
+PostgreSQL owns customers, visits, technicians, waiting, calls and the schedule view. Lock inventory, enforce UNIQUE(day,tech,slot), then write an outbox event in the same transaction. A worker upserts transcript, JSON and reasons into MongoDB by event ID and sends PATCH /visits/{id} with If-Match. POST /staff/tasks for human review.
+<h2>04 &nbsp; Recover safely</h2>
+On conflict reload availability. On model failure keep the hold and escalate. Retry transient sync failures with exponential backoff and deduplication. Alert staff after three failures. Reconcile pending events daily. Restrict transcript access and redact trace inputs before production use.

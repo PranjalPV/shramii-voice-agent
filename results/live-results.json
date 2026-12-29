@@ -1,0 +1,105 @@
+{
+  "rows": [
+    {
+      "case": 1,
+      "id": 1,
+      "human": true,
+      "runId": "a2aedfe3-51b0-4a28-93aa-d77a166c4c06",
+      "expected": "invalid",
+      "status": "invalid",
+      "reason": "Invalid key. Hold slot for manual confirmation.",
+      "passed": true
+    },
+    {
+      "case": 2,
+      "id": 2,
+      "human": true,
+      "runId": "fdae9162-3327-4b6f-9a86-7eb968432d7a",
+      "expected": "unanswered",
+      "status": "unanswered",
+      "reason": "No answer. Hold slot for follow-up.",
+      "passed": true
+    },
+    {
+      "case": 3,
+      "id": 3,
+      "human": true,
+      "runId": "85eff270-b66e-48e4-a462-0c721775e7b6",
+      "expected": "conflict",
+      "status": "conflict",
+      "reason": "Intent or timing uncertain. Keep original hold for review.",
+      "passed": true
+    },
+    {
+      "case": 4,
+      "id": 4,
+      "human": true,
+      "runId": "c57dd929-2052-4294-8935-3961aedaed9d",
+      "expected": "unclear",
+      "status": "unclear",
+      "reason": "Intent or timing uncertain. Keep original hold for review.",
+      "passed": true
+    },
+    {
+      "case": 5,
+      "id": 5,
+      "human": true,
+      "runId": "5abaf0ed-3f71-47cb-a361-b39ee4d2fa7b",
+      "expected": "full",
+      "status": "full",
+      "reason": "All technicians busy. Keep existing hold and offer alternatives.",
+      "passed": true
+    },
+    {
+      "case": 6,
+      "id": 6,
+      "human": true,
+      "runId": "fb883181-4bd3-4f82-bc8e-2db12b25124d",
+      "expected": "urgent",
+      "status": "urgent",
+      "reason": "Possible electrical hazard. Immediate staff review required.",
+      "passed": true
+    },
+    {
+      "case": 7,
+      "id": 10,
+      "human": true,
+      "runId": "ebcdb952-fa32-4993-b191-9592bcb35452",
+      "expected": "unknown",
+      "status": "unknown",
+      "reason": "I don't know that answer. A human will follow up.",
+      "passed": true
+    },
+    {
+      "case": 8,
+      "id": 8,
+      "human": true,
+      "runId": "bfb0ceb3-2275-4619-be0a-6ffc853579d8",
+      "expected": "optout",
+      "status": "optout",
+      "reason": "Calls suppressed. Staff must resolve the booking without calling.",
+      "passed": true
+    },
+    {
+      "case": 9,
+      "id": 9,
+      "human": false,
+      "runId": "debc2a5b-1577-4614-ba69-4f299e6cd26b",
+      "expected": "confirmed",
+      "status": "confirmed",
+      "reason": "Original slot matches preference.",
+      "passed": true
+    },
+    {
+      "case": 10,
+      "id": 7,
+      "human": false,
+      "runId": "12e97284-dfa3-4a44-8dc1-1fbdd28f50fe",
+      "expected": "moved",
+      "status": "moved",
+      "reason": "Requested time available. Standby customer 11 accepted the freed slot.",
+      "passed": true
+    }
+  ],
+  "failureId": "47b41f4d-82b3-4088-a4f3-c5f277a1ac8a"
+}

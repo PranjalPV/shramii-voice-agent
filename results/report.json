@@ -1,0 +1,244 @@
+{
+  "space": "run_ea52373973354a258b522e0d3722652b",
+  "query": "SELECT * FROM schedule WHERE day=current_date+1 ORDER BY technician,slot",
+  "rows": [
+    {
+      "day": "2026-12-30",
+      "technician": "Tech 1",
+      "slot": "14",
+      "customer": "Demo 11",
+      "status": "standby"
+    },
+    {
+      "day": "2026-12-30",
+      "technician": "Tech 2",
+      "slot": "16",
+      "customer": "Demo 7",
+      "status": "moved"
+    },
+    {
+      "day": "2026-12-30",
+      "technician": "Tech 3",
+      "slot": "14",
+      "customer": "Demo 9",
+      "status": "confirmed"
+    }
+  ],
+  "calls": [
+    {
+      "_id": "17cfeb9b-8070-4d97-be4a-77d748a4fdb1",
+      "transcript": {
+        "id": 1,
+        "key": "7",
+        "text": "",
+        "question": "",
+        "event": "17cfeb9b-8070-4d97-be4a-77d748a4fdb1",
+        "menu": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "reply": "Invalid selection. Staff will review.",
+        "prompt": null
+      },
+      "answer": null,
+      "detail": null,
+      "failure": null,
+      "human": true,
+      "reason": "Invalid key. Hold slot for manual confirmation.",
+      "status": "invalid"
+    },
+    {
+      "_id": "2b183a5f-b088-4720-baba-44376b07dfab",
+      "transcript": {
+        "id": 4,
+        "key": "3",
+        "text": "Come sometime after lunch, maybe",
+        "question": "",
+        "event": "2b183a5f-b088-4720-baba-44376b07dfab",
+        "menu": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "reply": "Let's find another time.",
+        "prompt": "What is the appliance problem, nearby landmark and preferred slot (09, 11, 14 or 16)? Hindi or English is fine."
+      },
+      "answer": null,
+      "detail": null,
+      "failure": null,
+      "human": true,
+      "reason": "Intent or timing uncertain. Keep original hold for review.",
+      "status": "unclear"
+    },
+    {
+      "_id": "37869ef2-6034-481a-a726-ed864c1584ee",
+      "transcript": {
+        "id": 8,
+        "key": "1",
+        "text": "Do not call me again",
+        "question": "",
+        "event": "37869ef2-6034-481a-a726-ed864c1584ee",
+        "menu": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "reply": "Thanks for confirming.",
+        "prompt": "What is the appliance problem, nearby landmark and preferred slot (09, 11, 14 or 16)? Hindi or English is fine."
+      },
+      "answer": null,
+      "detail": null,
+      "failure": null,
+      "human": true,
+      "reason": "Calls suppressed. Staff must resolve the booking without calling.",
+      "status": "optout"
+    },
+    {
+      "_id": "474d824d-52c3-4134-a5fb-409a619d0e68",
+      "transcript": {
+        "id": 9,
+        "key": "1",
+        "text": "Fridge warm near Lake Road at 2 pm",
+        "question": "What is the inspection fee?",
+        "event": "474d824d-52c3-4134-a5fb-409a619d0e68",
+        "menu": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "reply": "Thanks for confirming.",
+        "prompt": "What is the appliance problem, nearby landmark and preferred slot (09, 11, 14 or 16)? Hindi or English is fine."
+      },
+      "answer": "P1 Inspection costs INR 250.",
+      "detail": {
+        "problem": "Fridge warm",
+        "landmark": "Lake Road",
+        "slot": "14",
+        "flag": "ok"
+      },
+      "failure": null,
+      "human": false,
+      "reason": "Original slot matches preference.",
+      "status": "confirmed"
+    },
+    {
+      "_id": "53c30fb2-4410-415e-a366-bd37c8c651a5",
+      "transcript": {
+        "id": 5,
+        "key": "3",
+        "text": "AC leaking near Park at 9 am",
+        "question": "",
+        "event": "53c30fb2-4410-415e-a366-bd37c8c651a5",
+        "menu": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "reply": "Let's find another time.",
+        "prompt": "What is the appliance problem, nearby landmark and preferred slot (09, 11, 14 or 16)? Hindi or English is fine."
+      },
+      "answer": null,
+      "detail": {
+        "problem": "AC leaking",
+        "landmark": "Park",
+        "slot": "09",
+        "flag": "ok"
+      },
+      "failure": null,
+      "human": true,
+      "reason": "All technicians busy. Keep existing hold and offer alternatives.",
+      "status": "full"
+    },
+    {
+      "_id": "9dd0d7b1-2ba6-4138-a22d-8542a4eca7c3",
+      "transcript": {
+        "id": 3,
+        "key": "1",
+        "text": "Actually, I will not be home",
+        "question": "",
+        "event": "9dd0d7b1-2ba6-4138-a22d-8542a4eca7c3",
+        "menu": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "reply": "Thanks for confirming.",
+        "prompt": "What is the appliance problem, nearby landmark and preferred slot (09, 11, 14 or 16)? Hindi or English is fine."
+      },
+      "answer": null,
+      "detail": null,
+      "failure": null,
+      "human": true,
+      "reason": "Intent or timing uncertain. Keep original hold for review.",
+      "status": "conflict"
+    },
+    {
+      "_id": "d37b7dd0-3a8e-434a-a74a-68841b8da937",
+      "transcript": {
+        "id": 6,
+        "key": "1",
+        "text": "Burning smell from appliance",
+        "question": "",
+        "event": "d37b7dd0-3a8e-434a-a74a-68841b8da937",
+        "menu": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "reply": "Thanks for confirming.",
+        "prompt": "What is the appliance problem, nearby landmark and preferred slot (09, 11, 14 or 16)? Hindi or English is fine."
+      },
+      "answer": null,
+      "detail": null,
+      "failure": null,
+      "human": true,
+      "reason": "Possible electrical hazard. Immediate staff review required.",
+      "status": "urgent"
+    },
+    {
+      "_id": "d4c88ed3-397c-4043-9e62-de1f06cb5aea",
+      "transcript": {
+        "id": 2,
+        "key": "",
+        "text": "",
+        "question": "",
+        "event": "d4c88ed3-397c-4043-9e62-de1f06cb5aea",
+        "menu": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "reply": "No answer recorded.",
+        "prompt": null
+      },
+      "answer": null,
+      "detail": null,
+      "failure": null,
+      "human": true,
+      "reason": "No answer. Hold slot for follow-up.",
+      "status": "unanswered"
+    },
+    {
+      "_id": "fe71e3e7-67de-4527-aca3-78846876d03a",
+      "transcript": {
+        "id": 7,
+        "key": "3",
+        "text": "एसी लीक, पार्क, शाम 4 बजे",
+        "question": "",
+        "event": "fe71e3e7-67de-4527-aca3-78846876d03a",
+        "menu": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "reply": "Let's find another time.",
+        "prompt": "What is the appliance problem, nearby landmark and preferred slot (09, 11, 14 or 16)? Hindi or English is fine."
+      },
+      "answer": null,
+      "detail": {
+        "problem": "एसी लीक",
+        "landmark": "पार्क",
+        "slot": "16",
+        "flag": "ok"
+      },
+      "failure": null,
+      "human": false,
+      "reason": "Requested time available. Standby customer 11 accepted the freed slot.",
+      "status": "moved"
+    },
+    {
+      "_id": "fef47dbe-f800-4d7f-8631-5e3cfcabfaf9",
+      "transcript": {
+        "id": 10,
+        "key": "1",
+        "text": "",
+        "question": "How much will the repair cost?",
+        "event": "fef47dbe-f800-4d7f-8631-5e3cfcabfaf9",
+        "menu": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "reply": "Thanks for confirming.",
+        "prompt": "What is the appliance problem, nearby landmark and preferred slot (09, 11, 14 or 16)? Hindi or English is fine."
+      },
+      "answer": "I don't know. I'll refer this to staff.",
+      "detail": null,
+      "failure": null,
+      "human": true,
+      "reason": "I don't know that answer. A human will follow up.",
+      "status": "unknown"
+    }
+  ],
+  "human": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    8
+  ]
+}

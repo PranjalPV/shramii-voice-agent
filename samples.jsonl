@@ -1,0 +1,10 @@
+{"input":"AC leaking near Park at 9 am","output":{"problem":"AC leaking","landmark":"Park","slot":"09","flag":"ok"}}
+{"input":"Fan rattles, Metro Gate, 11 am","output":{"problem":"Fan rattles","landmark":"Metro Gate","slot":"11","flag":"ok"}}
+{"input":"Fridge warm, Lake Road, 2 pm","output":{"problem":"Fridge warm","landmark":"Lake Road","slot":"14","flag":"ok"}}
+{"input":"Washer stuck, Bank, 4 pm","output":{"problem":"Washer stuck","landmark":"Bank","slot":"16","flag":"ok"}}
+{"input":"Come sometime after lunch, maybe","output":{"problem":null,"landmark":null,"slot":null,"flag":"unclear"}}
+{"input":"एसी लीक, पार्क, शाम 4 बजे","output":{"problem":"एसी लीक","landmark":"पार्क","slot":"16","flag":"ok"}}
+{"input":"फ्रिज बंद, मंदिर, सुबह 9 बजे","output":{"problem":"फ्रिज बंद","landmark":"मंदिर","slot":"09","flag":"ok"}}
+{"input":"पंखा खराब, स्कूल, सुबह 11 बजे","output":{"problem":"पंखा खराब","landmark":"स्कूल","slot":"11","flag":"ok"}}
+{"input":"मशीन से जलने की गंध, बैंक, दोपहर 2 बजे","output":{"problem":"मशीन से जलने की गंध","landmark":"बैंक","slot":"14","flag":"urgent"}}
+{"input":"मुझे कॉल मत करो","output":{"problem":null,"landmark":null,"slot":null,"flag":"optout"}}

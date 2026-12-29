@@ -1,0 +1,21 @@
+{
+  "name": "repair-desk",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests.mjs",
+    "start": "node --env-file-if-exists=.local/db.env --env-file-if-exists=.env app.mjs",
+    "batch": "npm start -- --batch",
+    "traces": "node --env-file=.env traces.mjs"
+  },
+  "dependencies": {
+    "@langchain/core": "^1.0.0",
+    "@langchain/langgraph": "^1.0.0",
+    "@langchain/openai": "^1.0.0",
+    "pg": "^8.13.0",
+    "mongodb": "^6.12.0",
+    "zod": "^4.1.0",
+    "langsmith": "^0.5.0",
+    "node-llama-cpp": "^3.14.0"
+  }
+}
