@@ -83,6 +83,6 @@ db.calls.find({human:true},{status:1,reason:1,_id:0})
 
 After a traced batch, run `npm run traces` to read back both root runs and generate private links. `npm run traces -- --share` creates public links for those mock traces. The failed invocation deliberately throws a simulated telephony timeout before receiving a response. The successful invocation includes FAQ retrieval, extraction and scheduling. Local UUIDs alone do not prove upload.
 
-On Windows with Python 3.11, Edge, PowerShell 7 and the Microsoft Zira Desktop voice, install `pip install -r demo-requirements.txt`, then run `python demo.py`. The narrated replay uses the exported records. The renderer checks page dimensions and produces a one-page integration PDF.
+On Windows with Python 3.11, Edge, PowerShell 7 and the Microsoft Zira Desktop voice, install `pip install -r demo-requirements.txt`, then run `python demo.py`. The renderer uses the exported records and the default Windows voice. The submitted video uses a separate AI-generated narration track based on my voice. The private reference audio is excluded from this repository. The renderer checks page dimensions and produces a one-page integration PDF.
 
 This is a bounded simulation. The FAQ uses phrase matching, the small model can misinterpret unusual phrasing, and staff review is a queue without an operator UI. Production work is outlined in [the integration design](integration.html). No training or real customer data is involved.
